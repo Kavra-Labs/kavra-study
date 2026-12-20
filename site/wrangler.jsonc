@@ -1,0 +1,13 @@
+// Cloudflare Workers static assets. No server code: Cloudflare serves site/dist as is.
+// Deploy: npm run site:build && npx wrangler@4 deploy -c site/wrangler.jsonc
+{
+  "name": "kavralabs-site",
+  "compatibility_date": "2026-12-01",
+  "routes": [{ "pattern": "kavralabs.app", "custom_domain": true }],
+  "workers_dev": false,
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "html_handling": "drop-trailing-slash"
+  }
+}

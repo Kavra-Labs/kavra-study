@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kavra.study/schemas/common.schema.json",
+  "title": "Shared definitions",
+  "$defs": {
+    "schemaVersion": {
+      "description": "Version of the record format. Readers must refuse a version they do not know.",
+      "type": "integer",
+      "const": 1
+    },
+    "id": {
+      "description": "Opaque id with a short type prefix, e.g. cr_ (course), tp_ (topic), src_ (source), se_ (session), st_ (step), lg_ (log entry), ev_ (event).",
+      "type": "string",
+      "pattern": "^[a-z]{2,3}_[A-Za-z0-9_-]{3,64}$"
+    },
+    "timestamp": { "type": "string", "format": "date-time" },
+    "localDay": {
+      "description": "Calendar day in the student's own time zone. Used for the 'different days' rule.",
+      "type": "string",
+      "format": "date"
+    },
+    "mode": { "enum": ["study", "learn", "challenge", "solve"] },
+    "shortText": {
+      "description": "Short free text written by the model. Never copied from the student's material.",
+      "type": "string",
+      "maxLength": 200
+    }
+  }
+}

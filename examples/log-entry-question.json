@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "lg_0001",
+  "at": "2026-12-10T09:12:44Z",
+  "local_day": "2026-12-10",
+  "course_id": "cr_micro101",
+  "topic_id": "tp_elasticity",
+  "session_id": "se_41c9",
+  "step_id": "st_8f2a",
+  "mode": "study",
+  "kind": "question",
+  "question": { "origin": "book", "source_id": "src_book", "ref": "Chapter 5, Exercise 12", "difficulty": 2 },
+  "result": "partly",
+  "hints_used": 0,
+  "answer_shown": false,
+  "confidence": "sure",
+  "why_wrong": "Computed 0.5 correctly but called demand elastic; |e| < 1 means inelastic."
+}

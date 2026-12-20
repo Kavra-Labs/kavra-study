@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kavra.study/schemas/log-entry.schema.json",
+  "title": "Log entry",
+  "description": "One line of the answer log. Append-only. Progress, states and scheduling are all computed from these lines.",
+  "type": "object",
+  "required": ["schema_version", "id", "at", "local_day", "course_id", "topic_id", "session_id", "mode", "kind"],
+  "properties": {
+    "schema_version": { "$ref": "common.schema.json#/$defs/schemaVersion" },
+    "id": { "$ref": "common.schema.json#/$defs/id" },
+    "at": { "$ref": "common.schema.json#/$defs/timestamp" },
+    "local_day": { "$ref": "common.schema.json#/$defs/localDay" },
+    "course_id": { "$ref": "common.schema.json#/$defs/id" },
+    "topic_id": { "$ref": "common.schema.json#/$defs/id" },
+    "session_id": { "$ref": "common.schema.json#/$defs/id" },
+    "step_id": { "$ref": "common.schema.json#/$defs/id" },
+    "mode": { "$ref": "common.schema.json#/$defs/mode" },
+    "kind": {
+      "description": "question: one question was asked. solve: a homework problem was worked on. page: a topic page was shown.",
+      "enum": ["question", "solve", "page"]
+    },
+    "question": {
+      "type": "object",
+      "required": ["origin", "difficulty"],
+      "additionalProperties": false,
+      "properties": {
+        "origin": { "enum": ["book", "generated"] },
+        "source_id": { "$ref": "common.schema.json#/$defs/id" },
+        "ref": { "type": "string", "maxLength": 120, "description": "Location of a book question, e.g. 'Chapter 5, Exercise 12'" },
+        "summary": { "type": "string", "maxLength": 160, "description": "Generated questions only: a short description so the same question is not asked again." },
+        "difficulty": { "type": "integer", "minimum": 1, "maximum": 3 },
+        "pretest": { "type": "boolean", "description": "Asked before teaching in learn mode. Does not count towards progress." }
+      }
+    },
+    "result": { "enum": ["correct", "partly", "wrong", "skipped", "expired"] },
+    "hints_used": { "type": "integer", "minimum": 0, "maximum": 10 },
+    "answer_shown": { "type": "boolean" },
+    "confidence": { "enum": ["sure", "not_sure", "no_idea"] },
+    "why_wrong": { "$ref": "common.schema.json#/$defs/shortText" },
+    "solve": {
+      "type": "object",
+      "required": ["path", "outcome"],
+      "additionalProperties": false,
+      "properties": {
+        "problem_ref": { "type": "string", "maxLength": 120, "description": "Where the problem is, e.g. 'Homework 3, Question 2'. Never the problem text." },
+        "path": { "enum": ["answer", "guide"] },
+        "outcome": { "enum": ["explained", "solved_alone", "solved_with_hints", "asked_show_me", "stopped"] },
+        "hints_used": { "type": "integer", "minimum": 0, "maximum": 20 }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "kind": { "const": "question" } } },
+      "then": { "required": ["question", "result"] }
+    },
+    {
+      "if": { "properties": { "kind": { "const": "solve" } } },
+      "then": { "required": ["solve"] }
+    }
+  ],
+  "unevaluatedProperties": false
+}

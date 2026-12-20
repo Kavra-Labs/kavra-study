@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kavra.study/schemas/event.schema.json",
+  "title": "Event",
+  "description": "Usage event for measuring return rates. Holds no content: no questions, answers, topic or course names.",
+  "type": "object",
+  "required": ["schema_version", "id", "at", "user_ref", "type"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "$ref": "common.schema.json#/$defs/schemaVersion" },
+    "id": { "$ref": "common.schema.json#/$defs/id" },
+    "at": { "$ref": "common.schema.json#/$defs/timestamp" },
+    "user_ref": { "type": "string", "description": "Pseudonymous user id. Not an email.", "maxLength": 64 },
+    "type": {
+      "enum": [
+        "signed_up",
+        "setup_completed",
+        "course_added",
+        "session_started",
+        "step_reported",
+        "step_expired",
+        "session_completed",
+        "progress_viewed",
+        "profile_changed",
+        "data_exported",
+        "account_deleted"
+      ]
+    },
+    "mode": { "$ref": "common.schema.json#/$defs/mode" },
+    "client": { "type": "string", "maxLength": 40, "description": "MCP client name as reported by the client, e.g. 'claude-ai'." }
+  }
+}

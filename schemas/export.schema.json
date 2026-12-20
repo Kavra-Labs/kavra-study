@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kavra.study/schemas/export.schema.json",
+  "title": "Export",
+  "description": "Everything we hold about one student, in one file. The same file moves data between the hosted server and the local package.",
+  "type": "object",
+  "required": ["schema_version", "exported_at", "map", "profile", "log"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "$ref": "common.schema.json#/$defs/schemaVersion" },
+    "exported_at": { "$ref": "common.schema.json#/$defs/timestamp" },
+    "map": { "$ref": "map.schema.json" },
+    "profile": { "$ref": "profile.schema.json" },
+    "log": { "type": "array", "items": { "$ref": "log-entry.schema.json" } }
+  }
+}

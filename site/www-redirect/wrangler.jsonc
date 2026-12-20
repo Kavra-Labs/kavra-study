@@ -1,0 +1,9 @@
+// Sends www.kavralabs.app to kavralabs.app. The site itself is in ../wrangler.jsonc.
+// Deploy: npx wrangler@4 deploy -c site/www-redirect/wrangler.jsonc
+{
+  "name": "kavralabs-www",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "routes": [{ "pattern": "www.kavralabs.app", "custom_domain": true }],
+  "workers_dev": false
+}

@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kavra.study/schemas/map.schema.json",
+  "title": "Map",
+  "description": "The student's courses: weeks, topics, where each topic is in the sources, and what the lecturer stresses. Holds locations only, never copied material.",
+  "type": "object",
+  "required": ["schema_version", "courses"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "$ref": "common.schema.json#/$defs/schemaVersion" },
+    "courses": { "type": "array", "items": { "$ref": "#/$defs/course" } }
+  },
+  "$defs": {
+    "course": {
+      "type": "object",
+      "required": ["id", "name", "sources", "weeks"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/id" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "code": { "type": "string", "maxLength": 40 },
+        "term": { "type": "string", "maxLength": 60, "description": "e.g. 'Spring 2027'" },
+        "created_at": { "$ref": "common.schema.json#/$defs/timestamp" },
+        "updated_at": { "$ref": "common.schema.json#/$defs/timestamp" },
+        "sources": { "type": "array", "items": { "$ref": "#/$defs/source" } },
+        "assessments": { "type": "array", "items": { "$ref": "#/$defs/assessment" } },
+        "weeks": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/week" } }
+      }
+    },
+    "source": {
+      "description": "A file in the student's AI project. We keep its name, not its content.",
+      "type": "object",
+      "required": ["id", "kind", "title"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/id" },
+        "kind": { "enum": ["syllabus", "textbook", "slides", "notes", "homework", "other"] },
+        "title": { "type": "string", "maxLength": 200 },
+        "edition": { "type": "string", "maxLength": 60 },
+        "has_answer_key": { "type": "boolean", "description": "Textbook includes answers to (some) exercises." }
+      }
+    },
+    "assessment": {
+      "description": "A midterm, quiz, presentation or assignment from the syllabus.",
+      "type": "object",
+      "required": ["name", "weeks"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "maxLength": 80 },
+        "date": { "type": "string", "format": "date" },
+        "weeks": { "type": "array", "items": { "type": "integer", "minimum": 0 } }
+      }
+    },
+    "week": {
+      "type": "object",
+      "required": ["number", "topics"],
+      "additionalProperties": false,
+      "properties": {
+        "number": { "type": "integer", "minimum": 0, "maximum": 60 },
+        "title": { "type": "string", "maxLength": 120 },
+        "starts_on": { "type": "string", "format": "date" },
+        "topics": { "type": "array", "items": { "$ref": "#/$defs/topic" } }
+      }
+    },
+    "topic": {
+      "type": "object",
+      "required": ["id", "name"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/id" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "locations": {
+          "description": "Where the topic is explained.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/location" }
+        },
+        "exercises": {
+          "description": "The textbook's own questions on this topic, by location.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/exercise" }
+        },
+        "emphasis": {
+          "type": "object",
+          "required": ["level"],
+          "additionalProperties": false,
+          "properties": {
+            "level": { "enum": ["normal", "mentioned", "stressed"] },
+            "note": { "$ref": "common.schema.json#/$defs/shortText" }
+          }
+        },
+        "archived": {
+          "description": "Removed from the map but kept because the log refers to it.",
+          "type": "boolean"
+        }
+      }
+    },
+    "location": {
+      "type": "object",
+      "required": ["source_id", "ref"],
+      "additionalProperties": false,
+      "properties": {
+        "source_id": { "$ref": "common.schema.json#/$defs/id" },
+        "ref": { "type": "string", "maxLength": 120, "description": "e.g. 'Chapter 5.2' or 'Week 4 slides, 10-14'" },
+        "page_from": { "type": "integer", "minimum": 1 },
+        "page_to": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "exercise": {
+      "type": "object",
+      "required": ["source_id", "ref"],
+      "additionalProperties": false,
+      "properties": {
+        "source_id": { "$ref": "common.schema.json#/$defs/id" },
+        "ref": { "type": "string", "maxLength": 120, "description": "e.g. 'Chapter 5, Exercise 12'" },
+        "page": { "type": "integer", "minimum": 1 },
+        "answer_ref": { "type": "string", "maxLength": 120, "description": "Where the answer is, e.g. 'Answers, page 402'" },
+        "difficulty": { "type": "integer", "minimum": 1, "maximum": 3 }
+      }
+    }
+  }
+}

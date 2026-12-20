@@ -1,0 +1,33 @@
+{
+  "name": "kavra-study-repo",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "workspaces": [
+    "packages/core",
+    "packages/local"
+  ],
+  "scripts": {
+    "check:schemas": "scripts/check-schemas.sh",
+    "build": "npm run build --workspaces",
+    "typecheck": "npm run typecheck --workspaces",
+    "test": "npm run test --workspaces --if-present",
+    "site:build": "node site/build.mjs",
+    "site:dev": "node site/build.mjs && node site/serve.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "build:extension": "node scripts/build-extension.mjs"
+  },
+  "devDependencies": {
+    "@anthropic-ai/mcpb": "^2.1.2",
+    "@fontsource-variable/inter": "^5.3.1",
+    "@fontsource/instrument-serif": "^5.3.1",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@types/node": "^22.10.0",
+    "ajv-cli": "5.0.0",
+    "ajv-formats": "3.0.1",
+    "esbuild": "^0.28.2",
+    "gsap": "^3.15.1",
+    "typescript": "^6.0.1",
+    "vitest": "^5.1.2"
+  }
+}

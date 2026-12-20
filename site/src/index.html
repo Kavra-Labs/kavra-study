@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>
+    document.documentElement.classList.add("js");
+    // kavralabs.app/?debug: a small box that shows which page this device got and why,
+    // including script errors, so a problem on a phone can be read from a screenshot.
+    if (/[?&]debug\b/.test(location.search)) {
+      var flErrors = [];
+      addEventListener("error", function (e) {
+        var t = e.target && e.target !== window ? (e.target.src || e.target.href || e.target.tagName) : "";
+        flErrors.push((e.message || "failed to load") + " " + (e.filename || t || "") + (e.lineno ? ":" + e.lineno : ""));
+      }, true);
+      addEventListener("load", function () {
+        setTimeout(function () {
+          var root = document.documentElement;
+          var box = document.createElement("pre");
+          box.style.cssText = "position:fixed;left:8px;right:8px;bottom:8px;z-index:99;margin:0;padding:8px 10px;border-radius:8px;background:#000;color:#0f0;font:11px/1.4 monospace;white-space:pre-wrap";
+          box.textContent = [
+            "mode: " + (root.classList.contains("fl-static") ? "plain" : root.getAttribute("data-fl-why") ? "moving" : "flight.js did not finish"),
+            root.getAttribute("data-fl-why") || "",
+            "clips: " + (root.getAttribute("data-fl-clips") || "-"),
+            "innerHeight: " + innerHeight + ", width: " + innerWidth,
+            "errors: " + (flErrors.length ? flErrors.join(" | ") : "none"),
+            navigator.userAgent
+          ].join("\n");
+          document.body.appendChild(box);
+        }, 600);
+      });
+    }
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{productName}}: make studying with AI actually stick</title>
+  <meta name="description" content="{{productName}} turns the AI you already use into a tutor that quizzes you, grades you honestly, and remembers what you missed. Free for students.">
+  <meta name="google-site-verification" content="{{googleSiteVerification}}">
+  <link rel="canonical" href="{{siteUrl}}/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{productName}}">
+  <meta property="og:title" content="{{productName}}: make studying with AI actually stick">
+  <meta property="og:description" content="{{productName}} turns the AI you already use into a tutor that quizzes you, grades you honestly, and remembers what you missed. Free for students.">
+  <meta property="og:url" content="{{siteUrl}}/">
+  <meta property="og:image" content="{{siteUrl}}/brand/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Make studying with AI actually stick">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/brand/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#0b0d14">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/flight.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "Organization", "@id": "{{siteUrl}}/#org", "name": "{{company}}", "legalName": "{{companyLegalName}}", "url": "{{siteUrl}}/", "logo": "{{siteUrl}}/brand/icon-192.png", "email": "{{contactEmail}}", "sameAs": ["https://www.kavralabs.com/"] },
+      { "@type": "WebSite", "@id": "{{siteUrl}}/#site", "name": "{{productName}}", "url": "{{siteUrl}}/", "inLanguage": "en", "publisher": { "@id": "{{siteUrl}}/#org" } },
+      { "@type": "SoftwareApplication", "name": "{{productName}}", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "description": "{{productName}} turns the AI you already use into a tutor that quizzes you, grades you honestly, and remembers what you missed. Free for students.", "url": "{{siteUrl}}/", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }, "publisher": { "@id": "{{siteUrl}}/#org" } }
+    ]
+  }
+  </script>
+</head>
+<body class="flight-page">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-claude" viewBox="0 0 24 24" fill-rule="evenodd"><path d="M4.709 15.955l4.72-2.647.08-.23-.08-.128H9.2l-.79-.048-2.698-.073-2.339-.097-2.266-.122-.571-.121L0 11.784l.055-.352.48-.321.686.06 1.52.103 2.278.158 1.652.097 2.449.255h.389l.055-.157-.134-.098-.103-.097-2.358-1.596-2.552-1.688-1.336-.972-.724-.491-.364-.462-.158-1.008.656-.722.881.06.225.061.893.686 1.908 1.476 2.491 1.833.365.304.145-.103.019-.073-.164-.274-1.355-2.446-1.446-2.49-.644-1.032-.17-.619a2.97 2.97 0 01-.104-.729L6.283.134 6.696 0l.996.134.42.364.62 1.414 1.002 2.229 1.555 3.03.456.898.243.832.091.255h.158V9.01l.128-1.706.237-2.095.23-2.695.08-.76.376-.91.747-.492.584.28.48.685-.067.444-.286 1.851-.559 2.903-.364 1.942h.212l.243-.242.985-1.306 1.652-2.064.73-.82.85-.904.547-.431h1.033l.76 1.129-.34 1.166-1.064 1.347-.881 1.142-1.264 1.7-.79 1.36.073.11.188-.02 2.856-.606 1.543-.28 1.841-.315.833.388.091.395-.328.807-1.969.486-2.309.462-3.439.813-.042.03.049.061 1.549.146.662.036h1.622l3.02.225.79.522.474.638-.079.485-1.215.62-1.64-.389-3.829-.91-1.312-.329h-.182v.11l1.093 1.068 2.006 1.81 2.509 2.33.127.578-.322.455-.34-.049-2.205-1.657-.851-.747-1.926-1.62h-.128v.17l.444.649 2.345 3.521.122 1.08-.17.353-.608.213-.668-.122-1.374-1.925-1.415-2.167-1.143-1.943-.14.08-.674 7.254-.316.37-.729.28-.607-.461-.322-.747.322-1.476.389-1.924.315-1.53.286-1.9.17-.632-.012-.042-.14.018-1.434 1.967-2.18 2.945-1.726 1.845-.414.164-.717-.37.067-.662.401-.589 2.388-3.036 1.44-1.882.93-1.086-.006-.158h-.055L4.132 18.56l-1.13.146-.487-.456.061-.746.231-.243 1.908-1.312-.006.006z"></path></symbol>
+  <symbol id="i-chatgpt" viewBox="0 0 24 24" fill-rule="evenodd"><path d="M9.205 8.658v-2.26c0-.19.072-.333.238-.428l4.543-2.616c.619-.357 1.356-.523 2.117-.523 2.854 0 4.662 2.212 4.662 4.566 0 .167 0 .357-.024.547l-4.71-2.759a.797.797 0 00-.856 0l-5.97 3.473zm10.609 8.8V12.06c0-.333-.143-.57-.429-.737l-5.97-3.473 1.95-1.118a.433.433 0 01.476 0l4.543 2.617c1.309.76 2.189 2.378 2.189 3.948 0 1.808-1.07 3.473-2.76 4.163zM7.802 12.703l-1.95-1.142c-.167-.095-.239-.238-.239-.428V5.899c0-2.545 1.95-4.472 4.591-4.472 1 0 1.927.333 2.712.928L8.23 5.067c-.285.166-.428.404-.428.737v6.898zM12 15.128l-2.795-1.57v-3.33L12 8.658l2.795 1.57v3.33L12 15.128zm1.796 7.23c-1 0-1.927-.332-2.712-.927l4.686-2.712c.285-.166.428-.404.428-.737v-6.898l1.974 1.142c.167.095.238.238.238.428v5.233c0 2.545-1.974 4.472-4.614 4.472zm-5.637-5.303l-4.544-2.617c-1.308-.761-2.188-2.378-2.188-3.948A4.482 4.482 0 014.21 6.327v5.423c0 .333.143.571.428.738l5.947 3.449-1.95 1.118a.432.432 0 01-.476 0zm-.262 3.9c-2.688 0-4.662-2.021-4.662-4.519 0-.19.024-.38.047-.57l4.686 2.71c.286.167.571.167.856 0l5.97-3.448v2.26c0 .19-.07.333-.237.428l-4.543 2.616c-.619.357-1.356.523-2.117.523zm5.899 2.83a5.947 5.947 0 005.827-4.756C22.287 18.339 24 15.84 24 13.296c0-1.665-.713-3.282-1.998-4.448.119-.5.19-.999.19-1.498 0-3.401-2.759-5.947-5.946-5.947-.642 0-1.26.095-1.88.31A5.962 5.962 0 0010.205 0a5.947 5.947 0 00-5.827 4.757C1.713 5.447 0 7.945 0 10.49c0 1.666.713 3.283 1.998 4.448-.119.5-.19 1-.19 1.499 0 3.401 2.759 5.946 5.946 5.946.642 0 1.26-.095 1.88-.309a5.96 5.96 0 004.162 1.713z"></path></symbol>
+  <symbol id="i-gemini" viewBox="0 0 24 24" fill-rule="evenodd"><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z"></path></symbol>
+  <symbol id="i-grok" viewBox="0 0 24 24" fill-rule="evenodd"><path d="M9.27 15.29l7.978-5.897c.391-.29.95-.177 1.137.272.98 2.369.542 5.215-1.41 7.169-1.951 1.954-4.667 2.382-7.149 1.406l-2.711 1.257c3.889 2.661 8.611 2.003 11.562-.953 2.341-2.344 3.066-5.539 2.388-8.42l.006.007c-.983-4.232.242-5.924 2.75-9.383.06-.082.12-.164.179-.248l-3.301 3.305v-.01L9.267 15.292M7.623 16.723c-2.792-2.67-2.31-6.801.071-9.184 1.761-1.763 4.647-2.483 7.166-1.425l2.705-1.25a7.808 7.808 0 00-1.829-1A8.975 8.975 0 005.984 5.83c-2.533 2.536-3.33 6.436-1.962 9.764 1.022 2.487-.653 4.246-2.34 6.022-.599.63-1.199 1.259-1.682 1.925l7.62-6.815"></path></symbol>
+  <symbol id="i-mistral" viewBox="0 0 24 24" fill-rule="evenodd"><path clip-rule="evenodd" d="M3.428 3.4h3.429v3.428h3.429v3.429h-.002 3.431V6.828h3.427V3.4h3.43v13.714H24v3.429H13.714v-3.428h-3.428v-3.429h-3.43v3.428h3.43v3.429H0v-3.429h3.428V3.4zm10.286 13.715h3.428v-3.429h-3.427v3.429z"></path></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+</svg>
+
+<header class="fl-top">
+  <a class="brand" href="/" aria-label="Kavra Labs home">
+    <img class="fl-logo" src="/brand/kavra-labs.svg" alt="Kavra Labs" width="123" height="32">
+  </a>
+  <a class="btn" href="#start">Set up</a>
+</header>
+
+<main>
+
+  <!-- The flight: one continuous camera move, played forward and back by scrolling. -->
+  <section class="fl-flight" id="flight" aria-label="A camera flies through a library door, up to a student, and into their laptop screen.">
+    <div class="fl-stage">
+      <div class="fl-clips" aria-hidden="true">
+        <div class="fl-clip"><img src="/flight/leg0.jpg" alt=""></div>
+        <div class="fl-clip"><img src="/flight/leg1.jpg" alt="" loading="lazy"></div>
+        <div class="fl-clip"><img src="/flight/leg2.jpg" alt="" loading="lazy"></div>
+      </div>
+      <div class="fl-shade" aria-hidden="true"></div>
+      <div class="fl-paper" aria-hidden="true"></div>
+
+      <div class="fl-copy" data-leg="0">
+        <h1>Make studying with AI <span class="mark">actually&nbsp;stick.</span></h1>
+        <p>{{productName}} turns the AI you already use into a tutor that quizzes you, grades you honestly, and remembers what you missed.</p>
+        <div class="give">
+          <p class="give-label">Add this to your AI
+            <span class="give-apps" aria-label="Works with Claude, ChatGPT, Gemini, Grok and Le Chat">
+              <svg><title>Claude</title><use href="#i-claude"/></svg><svg><title>ChatGPT</title><use href="#i-chatgpt"/></svg><svg><title>Gemini</title><use href="#i-gemini"/></svg><svg><title>Grok</title><use href="#i-grok"/></svg><svg><title>Le Chat</title><use href="#i-mistral"/></svg>
+            </span>
+          </p>
+          <div class="give-box">
+            <span class="give-prompt" aria-hidden="true">$</span>
+            <code>{{mcpUrl}}</code>
+            <span class="give-soon">Coming soon</span>
+            <button type="button" class="give-copy" data-copy="{{mcpUrl}}" aria-label="Copy the address"><svg><use href="#i-copy"/></svg><span>Copied</span></button>
+          </div>
+          <p class="give-after">and start studying.</p>
+          <div class="give-mark" aria-hidden="true"><i></i></div>
+        </div>
+      </div>
+      <div class="fl-copy" data-leg="1">
+        <h2>You get it when your AI explains it.</h2>
+        <p>A week later, it's gone.</p>
+      </div>
+      <div class="fl-copy" data-leg="2">
+        <h2>{{productName}} teaches your AI how to make it stick.</h2>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Inside the screen: the product, one feature at a time, as you scroll. -->
+  <section class="fl-session" id="session">
+    <div class="fl-session-pin">
+      <div class="wrap fl-session-grid">
+
+        <div class="fl-steps">
+          <div class="fl-step"><span class="eyebrow">01 / 05</span><h2>Add your syllabus once.</h2><p>Your whole course, mapped out week by week.</p></div>
+          <div class="fl-step"><span class="eyebrow">02 / 05</span><h2>Today's session, ready.</h2><p>Ten questions picked for you: reviews, this week's topics and a few older ones.</p></div>
+          <div class="fl-step"><span class="eyebrow">03 / 05</span><h2>It remembers every mistake.</h2><p>What you get wrong comes back right before you'd forget it.</p></div>
+          <div class="fl-step"><span class="eyebrow">04 / 05</span><h2>Homework help that counts.</h2><p>Get the answer or be guided to it. Either way, the topic comes back in your practice.</p></div>
+          <div class="fl-step"><span class="eyebrow">05 / 05</span><h2>Your progress, week by week.</h2><p>A topic counts as solid only after you get it right on three different days.</p></div>
+        </div>
+
+        <div class="ai-window fl-screen">
+          <div class="ai-head">
+            <span class="ai-title">Microeconomics study</span>
+            <span class="ai-model">Claude</span>
+          </div>
+          <div class="fl-panels">
+
+            <div class="fl-panel" role="img" aria-label="In a Claude chat, the student shares a syllabus. Kavra Study's setup_course tool runs and the course is mapped out week by week.">
+              <div class="ai-user fl-i"><span class="ai-file"><b>PDF</b>ECON 101 syllabus</span>Here's my syllabus. Add this course.</div>
+              <div class="ai-tool fl-i"><img src="/brand/kavra-mascot.webp" alt="" width="18" height="18"><span>{{productName}}</span><code>setup_course</code><i aria-hidden="true"></i></div>
+              <div class="ai-reply fl-i">
+                <p>Done. 14 weeks, 38 topics:</p>
+                <ol class="weeks">
+                  <li><b>W1</b> Supply and demand</li>
+                  <li><b>W2</b> Elasticity</li>
+                  <li><b>W3</b> Consumer choice</li>
+                  <li class="more">+ 11 more weeks</li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="fl-panel" role="img" aria-label="The student says let's study. Kavra Study's start_session tool picks ten questions and the first one comes from the student's textbook.">
+              <div class="ai-user fl-i">Let's study.</div>
+              <div class="ai-tool fl-i"><img src="/brand/kavra-mascot.webp" alt="" width="18" height="18"><span>{{productName}}</span><code>start_session</code><i aria-hidden="true"></i></div>
+              <div class="ai-reply fl-i">
+                <p>10 questions today: 4 reviews, 4 from this week, 2 from earlier.</p>
+                <p><b>1.</b> Price goes up 10% and quantity demanded falls 5%. Is demand elastic?</p>
+                <div class="source">Textbook, ch. 5, exercise 12</div>
+              </div>
+            </div>
+
+            <div class="fl-panel" role="img" aria-label="The AI brings back a topic the student missed three weeks ago, grades the answer as partly right and Kavra Study schedules it again for Friday.">
+              <div class="ai-reply fl-i"><p>You missed elasticity on Oct 3, so we start there. What's the value here?</p></div>
+              <div class="ai-user fl-i">0.5. Elastic.</div>
+              <div class="ai-reply fl-i"><p>The number is right. Below 1, demand is <b>inelastic</b>. <span class="score">Partly right</span></p></div>
+              <div class="ai-tool fl-i"><img src="/brand/kavra-mascot.webp" alt="" width="18" height="18"><span>{{productName}}</span><code>next_step</code><i aria-hidden="true"></i></div>
+              <div class="memory-chip fl-i"><img src="/brand/kavra-mascot.webp" alt="" width="22" height="22"><span><b>Saved.</b> It's back on Friday.</span></div>
+            </div>
+
+            <div class="fl-panel" role="img" aria-label="The student asks for help with homework and chooses to be guided instead of getting the answer.">
+              <div class="ai-user fl-i">Can you help with problem 3 from my homework?</div>
+              <div class="ai-tool fl-i"><img src="/brand/kavra-mascot.webp" alt="" width="18" height="18"><span>{{productName}}</span><code>start_session</code><i aria-hidden="true"></i></div>
+              <div class="ai-reply fl-i"><p>Sure. Want the answer, or should I guide you?</p>
+                <div class="choices"><span>Answer</span><span class="on">Guide me</span></div>
+              </div>
+              <div class="ai-reply fl-i"><p>First step: when the price goes up, what happens to total revenue?</p></div>
+            </div>
+
+            <div class="fl-panel" role="img" aria-label="The student asks how they're doing. Kavra Study's get_progress tool shows each week's topics as new, learning, shaky or solid.">
+              <div class="ai-user fl-i">How am I doing?</div>
+              <div class="ai-tool fl-i"><img src="/brand/kavra-mascot.webp" alt="" width="18" height="18"><span>{{productName}}</span><code>get_progress</code><i aria-hidden="true"></i></div>
+              <div class="ai-card fl-i">
+                <div class="progress">
+                  <div class="row"><b>W1</b><i class="s"></i><i class="s"></i><i class="s"></i></div>
+                  <div class="row"><b>W2</b><i class="s"></i><i class="k"></i><i class="l"></i></div>
+                  <div class="row"><b>W3</b><i class="l"></i><i class="s"></i><i class="l"></i><i class="n"></i></div>
+                  <div class="row"><b>W4</b><i class="l"></i><i class="n"></i><i class="n"></i></div>
+                </div>
+                <div class="legend"><span><i class="s"></i>Solid</span><span><i class="l"></i>Learning</span><span><i class="k"></i>Shaky</span><span><i class="n"></i>New</span></div>
+              </div>
+            </div>
+
+          </div>
+          <div class="ai-input" aria-hidden="true">
+            <span class="ai-plus">+</span>
+            <span class="ai-placeholder">Reply to Claude…</span>
+            <span class="ai-send"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="fl-end" id="start" data-theme="night">
+    <div class="wrap">
+      <h2>Study the way that works.</h2>
+      <ul class="fl-points">
+        <li>Works inside your own AI</li>
+        <li>Your files stay with you</li>
+        <li>Free and open source</li>
+      </ul>
+      <div class="give">
+          <p class="give-label">Add this to your AI
+            <span class="give-apps" aria-label="Works with Claude, ChatGPT, Gemini, Grok and Le Chat">
+              <svg><title>Claude</title><use href="#i-claude"/></svg><svg><title>ChatGPT</title><use href="#i-chatgpt"/></svg><svg><title>Gemini</title><use href="#i-gemini"/></svg><svg><title>Grok</title><use href="#i-grok"/></svg><svg><title>Le Chat</title><use href="#i-mistral"/></svg>
+            </span>
+          </p>
+          <div class="give-box">
+            <span class="give-prompt" aria-hidden="true">$</span>
+            <code>{{mcpUrl}}</code>
+            <span class="give-soon">Coming soon</span>
+            <button type="button" class="give-copy" data-copy="{{mcpUrl}}" aria-label="Copy the address"><svg><use href="#i-copy"/></svg><span>Copied</span></button>
+          </div>
+          <p class="give-after">and start studying.</p>
+        </div>
+      <footer class="fl-foot">
+        <span>© {{year}} {{company}}</span>
+        <nav aria-label="Footer"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:{{contactEmail}}">Contact</a><a href="#" data-cookie-settings>Cookie settings</a></nav>
+      </footer>
+    </div>
+  </section>
+
+</main>
+
+<script src="/vendor/gsap.min.js"></script>
+<script src="/vendor/ScrollTrigger.min.js"></script>
+<script src="/flight.js"></script>
+<script src="/consent.js" defer></script>
+</body>
+</html>

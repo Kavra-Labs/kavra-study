@@ -1,0 +1,1046 @@
+/* Flight page: a scroll-driven camera move into a study session.
+   Builds on style.css. The flight itself is always dark; the session uses the paper theme. */
+
+/* The camera ends on a bright laptop screen, so this page keeps the light paper theme
+   even when the visitor's system is in dark mode. */
+.flight-page {
+  --night: #0b0d14;
+  --paper: #f5f1e8;
+  --paper-2: #ece6d8;
+  --card: #fffdf8;
+  --ink: #16171b;
+  --ink-2: #4a4c55;
+  --ink-3: #7c7e88;
+  --line: #ddd5c4;
+  --marker: #ffd84d;
+  --accent: #2f4bff;
+  --accent-ink: #ffffff;
+  --shaky: #e8890c;
+  --solid: #1f9d6b;
+  --learning: #2f4bff;
+  --shadow: 0 1px 0 rgba(22, 23, 27, 0.04), 0 12px 40px -18px rgba(22, 23, 27, 0.28);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/* The page starts and ends dark, so the area a phone shows when you pull past either end
+   is dark too, not a strip of paper. */
+html:has(> body.flight-page) {
+  background: #0b0d14;
+}
+
+/* ---------- Top bar ---------- */
+
+.fl-top {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px clamp(18px, 4vw, 40px);
+  color: #f2efe6;
+  transition: color 0.3s ease;
+}
+
+.fl-top .brand {
+  color: inherit;
+}
+
+.fl-logo {
+  display: block;
+  height: 32px;
+  width: auto;
+}
+
+.fl-top.on-paper {
+  color: var(--ink);
+}
+
+.fl-top .btn {
+  background: #f7f3ea;
+  border-color: #f7f3ea;
+  color: var(--night);
+}
+
+.fl-top.on-paper .btn {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+/* ---------- Flight ---------- */
+
+.fl-flight {
+  position: relative;
+  padding: 0;
+  height: 520vh; /* three legs of scroll plus the hand-off to the session */
+  background: var(--night);
+}
+
+.fl-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  color: #f7f3ea;
+}
+
+.fl-clips,
+.fl-clip,
+.fl-shade,
+.fl-paper {
+  position: absolute;
+  inset: 0;
+}
+
+.fl-clip {
+  opacity: 0;
+  will-change: opacity;
+}
+
+.fl-clip:first-child {
+  opacity: 1;
+}
+
+.fl-clip img,
+.fl-clip video,
+.fl-clip canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The still stays up until the video, or on iPhone and iPad the canvas, shows its first frame. */
+.fl-clip video,
+.fl-clip canvas {
+  opacity: 0;
+}
+
+.fl-clip.has-video video,
+.fl-clip.has-video canvas {
+  opacity: 1;
+}
+
+/* Keeps the white headline readable over bright frames. */
+.fl-shade {
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(11, 13, 20, 0) 30%, rgba(11, 13, 20, 0.55) 100%),
+    linear-gradient(to bottom, rgba(11, 13, 20, 0.45), rgba(11, 13, 20, 0) 26%, rgba(11, 13, 20, 0) 50%, rgba(11, 13, 20, 0.82) 92%);
+}
+
+/* The laptop screen grows until it becomes the page. */
+.fl-paper {
+  background: var(--paper);
+  opacity: 0;
+}
+
+.fl-copy {
+  position: absolute;
+  left: 50%;
+  bottom: 15vh;
+  width: min(880px, 88vw);
+  transform: translateX(-50%);
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.55);
+}
+
+/* A soft dark cloud behind the words, so they read over bright frames too. */
+.fl-copy::before {
+  content: "";
+  position: absolute;
+  inset: -40% -12%;
+  z-index: -1;
+  background: radial-gradient(closest-side, rgba(11, 13, 20, 0.72), rgba(11, 13, 20, 0));
+}
+
+.fl-copy h1,
+.fl-copy h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.01em;
+  color: inherit;
+}
+
+.fl-copy h1 {
+  font-size: clamp(40px, 6vw, 80px);
+}
+
+.fl-copy[data-leg="0"] {
+  bottom: 4vh;
+}
+
+.fl-copy h2 {
+  font-size: clamp(32px, 4.6vw, 60px);
+}
+
+.fl-copy p {
+  margin: 14px auto 0;
+  max-width: 32em;
+  font-size: clamp(16px, 1.5vw, 20px);
+  color: rgba(247, 243, 234, 0.86);
+}
+
+
+.fl-copy .mark {
+  padding: 0 0.12em;
+  border-radius: 6px;
+  background: #ffd84d;
+  color: var(--night);
+  text-shadow: none;
+}
+
+/* ---------- Session ---------- */
+
+/* The session starts one screen early, on top of the last frame of the flight, so it is
+   already in place when the screen has turned into the page. */
+.fl-session {
+  position: relative;
+  z-index: 2;
+  margin-top: -100vh;
+  margin-top: -100svh;
+  padding: 0;
+}
+
+.fl-session-pin {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  align-items: center;
+  padding: 96px 0 72px;
+}
+
+.fl-session-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(28px, 6vw, 88px);
+  align-items: center;
+}
+
+.fl-steps {
+  position: relative;
+  min-height: 260px;
+}
+
+.fl-step {
+  position: absolute;
+  inset: 0 0 auto 0;
+}
+
+.fl-step h2 {
+  margin: 10px 0 12px;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(34px, 4.2vw, 56px);
+  line-height: 1.05;
+}
+
+.fl-step p {
+  margin: 0;
+  max-width: 24em;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+/* The "screen": one panel per feature, stacked and swapped as you scroll. */
+.fl-screen {
+  font-size: 15px;
+}
+
+.fl-panels {
+  position: relative;
+  height: 360px;
+}
+
+.fl-panel {
+  position: absolute;
+  inset: 0;
+}
+
+.fl-panel .memory-chip {
+  right: 0;
+  bottom: 8px;
+}
+
+.msg .file {
+  display: block;
+  margin-bottom: 6px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.12);
+  font-size: 12.5px;
+}
+
+.msg .file::before {
+  content: "PDF";
+  margin-right: 8px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  opacity: 0.7;
+}
+
+.weeks {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+}
+
+.weeks b {
+  display: inline-block;
+  width: 34px;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-3);
+}
+
+.weeks .more {
+  color: var(--ink-3);
+  font-size: 13.5px;
+}
+
+.progress {
+  display: grid;
+  gap: 12px;
+  padding: 8px 4px;
+}
+
+.progress .row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.progress b {
+  width: 40px;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-3);
+}
+
+.progress i,
+.legend i {
+  display: block;
+  height: 30px;
+  flex: 0 0 auto;
+  width: clamp(48px, 9vw, 88px);
+  border-radius: 8px;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 22px;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.legend span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend i {
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+}
+
+i.s { background: var(--solid); }
+i.l { background: color-mix(in srgb, var(--learning) 55%, var(--card)); }
+i.k { background: var(--shaky); }
+i.n { background: var(--paper-2); border: 1px solid var(--line); }
+
+/* ---------- The AI app window (styled after a Claude chat) ---------- */
+
+.ai-window {
+  --ai-bg: #faf9f5;
+  --ai-line: #e6e1d5;
+  --ai-user: #efebe1;
+  --ai-ink: #29261b;
+  --ai-muted: #8a8577;
+  --ai-accent: #c96442;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--ai-line);
+  border-radius: 20px;
+  background: var(--ai-bg);
+  color: var(--ai-ink);
+  box-shadow: 0 1px 0 rgba(22, 23, 27, 0.04), 0 30px 70px -30px rgba(22, 23, 27, 0.35);
+  overflow: hidden;
+}
+
+.ai-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--ai-line);
+  font-size: 13px;
+}
+
+.ai-title {
+  font-weight: 550;
+}
+
+.ai-model {
+  color: var(--ai-muted);
+}
+
+.ai-window .fl-panels {
+  margin: 18px 20px 0;
+}
+
+.ai-user {
+  width: fit-content;
+  max-width: 82%;
+  margin: 0 0 12px auto;
+  padding: 9px 14px;
+  border-radius: 16px;
+  background: var(--ai-user);
+  font-size: 14.5px;
+}
+
+.ai-file {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  padding: 7px 10px;
+  border: 1px solid var(--ai-line);
+  border-radius: 10px;
+  background: var(--ai-bg);
+  font-size: 13px;
+}
+
+.ai-file b {
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: #b8423a;
+  color: #fff;
+  font-size: 9.5px;
+  letter-spacing: 0.04em;
+}
+
+/* Replies have no bubble and use a book serif, like Claude's answers. */
+.ai-reply {
+  margin: 0 0 12px;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-size: 15.5px;
+  line-height: 1.5;
+}
+
+.ai-reply p {
+  margin: 0 0 6px;
+}
+
+.ai-reply .source {
+  font-family: var(--sans, inherit);
+}
+
+.ai-reply .score {
+  margin: 0 0 0 4px;
+  font-family: var(--sans, inherit);
+  vertical-align: 1px;
+}
+
+.ai-reply .choices {
+  font-family: var(--sans, inherit);
+}
+
+/* A tool call, the way chat apps show a connector being used. */
+.ai-tool {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  margin: 0 0 12px;
+  padding: 6px 10px 6px 8px;
+  border: 1px solid var(--ai-line);
+  border-radius: 10px;
+  background: #fff;
+  font-size: 12.5px;
+  color: var(--ai-muted);
+}
+
+.ai-tool img {
+  border-radius: 4px;
+}
+
+.ai-tool span {
+  color: var(--ai-ink);
+  font-weight: 550;
+}
+
+.ai-tool code {
+  font-family: var(--mono);
+  font-size: 11.5px;
+}
+
+.ai-tool i {
+  width: 6px;
+  height: 6px;
+  margin-left: 2px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg) translateY(-2px);
+}
+
+.ai-card {
+  padding: 14px 16px 16px;
+  border: 1px solid var(--ai-line);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.ai-card .progress {
+  padding: 0;
+  gap: 9px;
+}
+
+.ai-card .progress i {
+  height: 24px;
+}
+
+.ai-card .legend {
+  margin-top: 14px;
+}
+
+.ai-input {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 14px 14px;
+  padding: 10px 10px 10px 14px;
+  border: 1px solid var(--ai-line);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 4px 16px -10px rgba(22, 23, 27, 0.25);
+  font-size: 14px;
+}
+
+.ai-plus {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--ai-line);
+  border-radius: 8px;
+  color: var(--ai-muted);
+}
+
+.ai-placeholder {
+  flex: 1;
+  color: var(--ai-muted);
+}
+
+.ai-send {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--ai-accent);
+  color: #fff;
+}
+
+.ai-send svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ---------- "Add this to your AI" ---------- */
+
+.give {
+  margin: 28px auto 0;
+  width: min(520px, 100%);
+  text-shadow: none;
+}
+
+.give-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 0 0 12px;
+  font-size: 16px;
+}
+
+.give-apps {
+  display: inline-flex;
+  gap: 10px;
+}
+
+.give-apps svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+.give-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 12px 12px 18px;
+  border-radius: 12px;
+  background: #121318;
+  color: #f2efe6;
+  text-align: left;
+  box-shadow: 0 18px 50px -20px rgba(0, 0, 0, 0.6);
+}
+
+.give-prompt {
+  font-family: var(--mono);
+  color: #7c7e88;
+}
+
+.give-box code {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--mono);
+  font-size: 14.5px;
+}
+
+.give-copy {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  border: 0;
+  border-radius: 8px;
+  background: var(--marker);
+  color: var(--night);
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.give-copy:hover {
+  background: #ffe27a;
+}
+
+.give-copy:active {
+  transform: scale(0.94);
+}
+
+.give-copy svg {
+  width: 18px;
+  height: 18px;
+}
+
+.give-copy span {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: #f7f3ea;
+  color: var(--night);
+  font-size: 12px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.give-copy.done span {
+  opacity: 1;
+}
+
+.give-after {
+  margin: 14px 0 0;
+  font-size: 16px;
+  opacity: 0.8;
+}
+
+.give-mark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 14px;
+}
+
+/* In the hero the line under the logo doubles as the "keep scrolling" cue. */
+.give-mark i {
+  width: 1px;
+  height: 26px;
+  background: linear-gradient(to bottom, rgba(247, 243, 234, 0.85), rgba(247, 243, 234, 0));
+  animation: fl-drip 1.8s ease-in-out infinite;
+  transform-origin: top;
+}
+
+@keyframes fl-drip {
+  0% { transform: scaleY(0); opacity: 0; }
+  40% { transform: scaleY(1); opacity: 1; }
+  100% { transform: scaleY(1); opacity: 0; }
+}
+
+/* The hero has less room: tighter spacing so the logo stays on screen. */
+.fl-copy .give {
+  margin-top: 22px;
+}
+
+.fl-copy .give-after {
+  margin-top: 10px;
+}
+
+.fl-copy .give-mark {
+  margin-top: 14px;
+}
+
+.give-soon {
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(242, 239, 230, 0.22);
+  font-size: 11.5px;
+  white-space: nowrap;
+  color: rgba(242, 239, 230, 0.75);
+}
+
+/* ---------- End ---------- */
+
+.fl-end {
+  padding: clamp(96px, 16vh, 180px) 0;
+  text-align: center;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 0%, rgba(255, 216, 77, 0.12), rgba(255, 216, 77, 0) 70%),
+    var(--night);
+  color: #f2efe6;
+}
+
+.fl-end h2 {
+  margin: 0 0 18px;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(44px, 6.4vw, 84px);
+  line-height: 1.04;
+  color: inherit;
+}
+
+.fl-end .give-box {
+  background: #191b23;
+  box-shadow: 0 0 0 1px rgba(247, 243, 234, 0.1), 0 24px 60px -24px rgba(0, 0, 0, 0.8);
+}
+
+.fl-points {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: rgba(242, 239, 230, 0.78);
+}
+
+.fl-points li::before {
+  content: "✓";
+  margin-right: 8px;
+  color: var(--marker);
+}
+
+.fl-end .give {
+  margin-top: 40px;
+}
+
+.fl-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 24px;
+  margin-top: 72px;
+  font-size: 13px;
+  color: rgba(242, 239, 230, 0.55);
+}
+
+.fl-foot nav {
+  display: flex;
+  gap: 16px;
+}
+
+.fl-foot a {
+  color: inherit;
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 860px) {
+  .fl-session-pin {
+    align-items: start;
+  }
+
+  .fl-session-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .fl-session-pin {
+    padding: 72px 0 24px;
+  }
+
+  .fl-steps {
+    min-height: 128px;
+  }
+
+  .fl-step p {
+    font-size: 15px;
+  }
+
+  .fl-step .eyebrow {
+    margin-bottom: 6px;
+  }
+
+  .fl-step h2 {
+    margin: 0 0 8px;
+    font-size: 28px;
+  }
+
+  /* The whole window has to fit under the heading on a phone. */
+  .fl-panels,
+  .ai-window .fl-panels {
+    height: 318px;
+    margin: 14px 14px 0;
+  }
+
+  .ai-user {
+    font-size: 13px;
+    padding: 8px 12px;
+    margin-bottom: 9px;
+  }
+
+  .ai-reply {
+    font-size: 14px;
+    margin-bottom: 9px;
+  }
+
+  .ai-tool {
+    margin-bottom: 9px;
+  }
+
+  .ai-reply .source {
+    margin-top: 6px;
+    padding-top: 6px;
+    font-size: 11.5px;
+  }
+
+  .ai-input {
+    margin: 6px 10px 10px;
+    padding: 8px 8px 8px 12px;
+    font-size: 13px;
+  }
+
+  .fl-copy {
+    bottom: 18vh;
+  }
+
+  .fl-copy[data-leg="0"] {
+    bottom: 2vh;
+  }
+
+  .fl-copy[data-leg="0"] p:not([class]) {
+    font-size: 15px;
+  }
+
+  .give-box {
+    gap: 8px;
+    padding-left: 14px;
+  }
+
+  .give-prompt {
+    display: none;
+  }
+
+  .give-box code {
+    font-size: 13px;
+  }
+
+  .give-soon {
+    padding: 2px 7px;
+    font-size: 11px;
+  }
+
+}
+
+/* ---------- No motion ----------
+   flight.js adds .fl-static when the visitor asks for less motion, when the screen is too
+   short for the pinned session (a phone held sideways, a small phone), or when GSAP fails
+   to load. The same styles apply when JavaScript does not run at all (no .js on <html>).
+   The page becomes a plain scroll: the hero on the first frame, the two lines on the
+   dark background, then one row per feature, each with its own chat window. */
+
+:is(.fl-static, html:not(.js)) .fl-flight {
+  height: auto;
+}
+
+:is(.fl-static, html:not(.js)) .fl-stage {
+  position: relative;
+  height: auto;
+  overflow: visible;
+  padding-bottom: clamp(72px, 14vh, 140px);
+}
+
+:is(.fl-static, html:not(.js)) .fl-clips,
+:is(.fl-static, html:not(.js)) .fl-shade {
+  bottom: auto;
+  height: 100vh;
+  height: 100svh;
+}
+
+:is(.fl-static, html:not(.js)) .fl-clip + .fl-clip,
+:is(.fl-static, html:not(.js)) .fl-paper,
+:is(.fl-static, html:not(.js)) .fl-copy::before {
+  display: none;
+}
+
+:is(.fl-static, html:not(.js)) .fl-copy {
+  position: relative;
+  left: auto;
+  bottom: auto;
+  margin: 0 auto;
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+:is(.fl-static, html:not(.js)) .fl-copy[data-leg="0"] {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 96px 0 4vh;
+}
+
+:is(.fl-static, html:not(.js)) .fl-copy[data-leg="1"] {
+  padding-top: clamp(72px, 14vh, 140px);
+}
+
+:is(.fl-static, html:not(.js)) .fl-copy[data-leg="2"] {
+  padding-top: 48px;
+}
+
+:is(.fl-static, html:not(.js)) .give-mark {
+  display: none;
+}
+
+:is(.fl-static, html:not(.js)) .fl-session {
+  margin-top: 0;
+  background: var(--paper);
+}
+
+:is(.fl-static, html:not(.js)) .fl-session-pin {
+  min-height: 0;
+  display: block;
+  padding: clamp(64px, 12vh, 120px) 0;
+}
+
+:is(.fl-static, html:not(.js)) .fl-session-grid {
+  display: block;
+}
+
+:is(.fl-static, html:not(.js)) .fl-rows {
+  display: grid;
+  gap: clamp(56px, 10vh, 112px);
+}
+
+:is(.fl-static, html:not(.js)) .fl-row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(28px, 6vw, 88px);
+  align-items: center;
+}
+
+:is(.fl-static, html:not(.js)) .fl-step,
+:is(.fl-static, html:not(.js)) .fl-panel {
+  position: static;
+}
+
+:is(.fl-static, html:not(.js)) .fl-panels,
+:is(.fl-static, html:not(.js)) .ai-window .fl-panels {
+  height: auto;
+}
+
+:is(.fl-static, html:not(.js)) .fl-panel .memory-chip {
+  position: static;
+  display: inline-flex;
+}
+
+@media (max-width: 860px) {
+  :is(.fl-static, html:not(.js)) .fl-row {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+}
+
+/* Nothing loops for visitors who asked for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  .flight-page *,
+  .flight-page *::before,
+  .flight-page *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Without the flight, text scrolls under the top bar, so the bar gets its own background. */
+:is(.fl-static, html:not(.js)) .fl-top {
+  background: rgba(11, 13, 20, 0.88);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+:is(.fl-static, html:not(.js)) .fl-top.on-paper {
+  background: rgba(245, 241, 232, 0.92);
+}
+
+/* Without JavaScript the rows are not built: the five features stack, then one long chat. */
+html:not(.js) .fl-steps {
+  min-height: 0;
+  margin-bottom: 32px;
+}
+
+html:not(.js) .fl-step + .fl-step {
+  margin-top: 32px;
+}
+
+html:not(.js) .fl-panel + .fl-panel {
+  margin-top: 18px;
+}
+
+/* A tablet held upright uses the phone layout but has room to spare: center the session. */
+@media (max-width: 860px) and (min-height: 900px) {
+  .fl-session-pin {
+    align-items: center;
+  }
+}
+
+/* The narrowest phones (320–359px): a smaller address so more of it shows. */
+@media (max-width: 359px) {
+  .give-box {
+    gap: 6px;
+    padding-left: 12px;
+  }
+
+  .give-box code {
+    font-size: 12px;
+  }
+}

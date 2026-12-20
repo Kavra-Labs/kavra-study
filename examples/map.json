@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "courses": [
+    {
+      "id": "cr_micro101",
+      "name": "Principles of Microeconomics",
+      "code": "ECON 101",
+      "term": "Spring 2027",
+      "sources": [
+        { "id": "src_syllabus", "kind": "syllabus", "title": "ECON 101 Syllabus" },
+        { "id": "src_book", "kind": "textbook", "title": "Principles of Microeconomics", "edition": "3e", "has_answer_key": true },
+        { "id": "src_week4", "kind": "slides", "title": "Week 4 slides" }
+      ],
+      "assessments": [{ "name": "Midterm", "date": "2027-03-10", "weeks": [1, 2, 3, 4, 5] }],
+      "weeks": [
+        {
+          "number": 4,
+          "title": "Elasticity",
+          "topics": [
+            {
+              "id": "tp_elasticity",
+              "name": "Price elasticity of demand",
+              "locations": [
+                { "source_id": "src_book", "ref": "Chapter 5.1", "page_from": 112, "page_to": 118 },
+                { "source_id": "src_week4", "ref": "Slides 8-14" }
+              ],
+              "exercises": [
+                { "source_id": "src_book", "ref": "Chapter 5, Exercise 12", "page": 131, "answer_ref": "Answer key, page 402", "difficulty": 2 }
+              ],
+              "emphasis": { "level": "stressed", "note": "Lecturer said this is on the midterm." }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

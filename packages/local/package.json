@@ -1,0 +1,44 @@
+{
+  "name": "kavra-study",
+  "version": "0.1.0",
+  "description": "A study memory for university students, as a local MCP server for the AI app you already use.",
+  "license": "MIT",
+  "type": "module",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "study",
+    "spaced-repetition",
+    "education"
+  ],
+  "homepage": "https://kavralabs.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Kavra-Labs/kavra-study.git",
+    "directory": "packages/local"
+  },
+  "bin": {
+    "kavra-study": "dist/index.js"
+  },
+  "files": [
+    "dist/index.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.5.0",
+    "ts-fsrs": "6.0.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@kavra-study/core": "*"
+  }
+}

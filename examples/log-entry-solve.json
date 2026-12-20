@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "id": "lg_0002",
+  "at": "2026-12-10T19:40:02Z",
+  "local_day": "2026-12-10",
+  "course_id": "cr_micro101",
+  "topic_id": "tp_elasticity",
+  "session_id": "se_77aa",
+  "mode": "solve",
+  "kind": "solve",
+  "solve": { "problem_ref": "Homework 3, Question 2", "path": "guide", "outcome": "solved_with_hints", "hints_used": 2 }
+}

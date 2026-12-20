@@ -24,7 +24,7 @@ You need an AI app that can run a local MCP server, on a Mac, Windows or Linux c
 Needs [Node.js](https://nodejs.org) 20 or newer.
 
 ```bash
-claude mcp add --scope user kavra-study -- npx -y kavra-study
+claude mcp add --scope user kavra-study -- npx -y https://github.com/Kavra-Labs/kavra-study/releases/latest/download/kavra-study.tgz
 ```
 
 ### Other MCP apps
@@ -36,7 +36,7 @@ Needs [Node.js](https://nodejs.org) 20 or newer. Add this to the app's MCP setti
   "mcpServers": {
     "kavra-study": {
       "command": "npx",
-      "args": ["-y", "kavra-study"]
+      "args": ["-y", "https://github.com/Kavra-Labs/kavra-study/releases/latest/download/kavra-study.tgz"]
     }
   }
 }
@@ -78,9 +78,9 @@ sessions.json   the session you are in
 With Node.js installed you can take it with you or remove it:
 
 ```bash
-npx -y kavra-study export my-data.json
-npx -y kavra-study import my-data.json   # into an empty data folder
-npx -y kavra-study delete --yes          # deletes all your Kavra Study data
+npx -y https://github.com/Kavra-Labs/kavra-study/releases/latest/download/kavra-study.tgz export my-data.json
+npx -y https://github.com/Kavra-Labs/kavra-study/releases/latest/download/kavra-study.tgz import my-data.json   # into an empty data folder
+npx -y https://github.com/Kavra-Labs/kavra-study/releases/latest/download/kavra-study.tgz delete --yes          # deletes all your Kavra Study data
 ```
 
 Kavra Study itself makes no network connections. What you type and upload goes to your AI app as usual, under that app's privacy terms.

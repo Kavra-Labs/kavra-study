@@ -43,8 +43,20 @@ export function checkCourse(input: CourseInput): string[] {
   return problems;
 }
 
+/** A course the student already has: same name or same code, unless the two terms differ. */
+export function sameCourse(input: { name: string; code?: string; term?: string }, courses: Course[]): Course | null {
+  const norm = (s?: string) => (s ?? '').trim().toLowerCase();
+  return (
+    courses.find((c) => {
+      if (norm(c.term) && norm(input.term) && norm(c.term) !== norm(input.term)) return false;
+      return norm(c.name) === norm(input.name) || (norm(input.code) !== '' && norm(c.code) === norm(input.code));
+    }) ?? null
+  );
+}
+
 /**
- * Builds the course to save. Topic ids are permanent: a topic keeps its id when the map is updated,
+ * Builds the course to save. An update that says nothing about a topic's locations, exercises or emphasis
+ * keeps what was there; an empty list removes it. Topic ids are permanent: a topic keeps its id when the map is updated,
  * matched by id or else by name. A topic left out of the new map is kept as archived if the log refers to it.
  */
 export function mergeCourse(input: CourseInput, old: Course | null, log: LogEntry[], now: Date): Course {
@@ -56,14 +68,19 @@ export function mergeCourse(input: CourseInput, old: Course | null, log: LogEntr
   const weeks: Week[] = input.weeks
     .map((w) => ({
       number: w.number,
-      ...(w.title && { title: w.title }),
+      ...((w.title ?? old?.weeks.find((x) => x.number === w.number)?.title) && { title: w.title ?? old!.weeks.find((x) => x.number === w.number)!.title }),
       ...(w.starts_on && { starts_on: w.starts_on }),
       topics: w.topics.map((t) => {
         let id = t.id && oldTopics.has(t.id) ? t.id : byName.get(t.name.trim().toLowerCase());
         if (!id || used.has(id)) id = newId('tp');
         used.add(id);
         const { id: _ignored, archived: _a, ...rest } = t;
-        return { id, ...rest };
+        const before = oldTopics.get(id)?.topic;
+        const known = <T extends { source_id: string }>(refs?: T[]) => refs?.filter((r) => input.sources.some((s) => s.id === r.source_id));
+        const locations = rest.locations ?? known(before?.locations);
+        const exercises = rest.exercises ?? known(before?.exercises);
+        const emphasis = rest.emphasis ?? before?.emphasis;
+        return { id, ...rest, ...(locations && { locations }), ...(exercises && { exercises }), ...(emphasis && { emphasis }) };
       }),
     }))
     .sort((a, b) => a.number - b.number);
@@ -89,7 +106,7 @@ export function mergeCourse(input: CourseInput, old: Course | null, log: LogEntr
     created_at: old?.created_at ?? stamp,
     updated_at: stamp,
     sources: input.sources,
-    ...(input.assessments && { assessments: input.assessments }),
+    ...((input.assessments ?? old?.assessments) && { assessments: input.assessments ?? old!.assessments }),
     weeks,
   };
 }

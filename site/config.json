@@ -13,6 +13,6 @@
   "googleSiteVerification": "daP28OYHMbVe-q0tIY52Fd79FrtA1sMJyvnw3w-XE0w",
   "downloadUrl": "https://github.com/Kavra-Labs/kavra-study/releases/latest/download/kavra-study.mcpb",
   "repoUrl": "https://github.com/Kavra-Labs/kavra-study",
-  "claudeCodeCommand": "claude mcp add --scope user kavra-study -- npx -y https://github.com/Kavra-Labs/kavra-study/releases/latest/download/kavra-study.tgz",
+  "claudeCodeCommand": "claude mcp add --scope user kavra-study -- npx -y https://github.com/Kavra-Labs/kavra-study/releases/download/v0.1.1/kavra-study.tgz",
   "gtmId": ""
 }

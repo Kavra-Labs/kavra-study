@@ -724,6 +724,18 @@ i.n { background: var(--paper-2); border: 1px solid var(--line); }
   font-size: 14px;
   opacity: 0.8;
 }
+.give-steps {
+  margin: 16px 0 0;
+  padding-left: 22px;
+  text-align: left;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.give-steps li + li {
+  margin-top: 6px;
+}
+.give-steps a,
+.give-how a,
 .give-after a,
 .fl-points a {
   color: inherit;

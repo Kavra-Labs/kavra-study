@@ -227,11 +227,11 @@ export function buildAskQuestion(args: {
 
   if (q.origin === 'book') {
     parts.push(
-      `Open the student's ${q.source.title} and ask ${q.source.ref}${pagesText(q.source)} word for word. If it refers to a figure, table or earlier exercise, show or describe that too, so the student can answer without opening the book. Show this line under the question: "${sourceLine}".`,
+      `Open the student's ${q.source.title} and ask ${q.source.ref}${pagesText(q.source)} word for word. If it refers to a figure, table or earlier exercise, show or describe that too, so the student can answer without opening the book. If you cannot open that page, say so and ask the student to paste or photograph the question. Never write it from memory or make one up in its place. Show this line under the question: "${sourceLine}".`,
     );
   } else {
     parts.push(
-      `Write one new question on "${args.topic.name}" (difficulty ${q.difficulty} of 3) based on ${q.source.title}, ${q.source.ref}${pagesText(q.source)}. Do not copy text from the material. ${args.examPhase === 'mock' ? 'After you grade, show this line' : 'Show this line under the question'}: "${sourceLine}".`,
+      `Write one new question on "${args.topic.name}" (difficulty ${q.difficulty} of 3) based on ${q.source.title}, ${q.source.ref}${pagesText(q.source)}. If you cannot open it, say so before asking. Do not copy text from the material. ${args.examPhase === 'mock' ? 'After you grade, show this line' : 'Show this line under the question'}: "${sourceLine}".`,
     );
     if (args.earlierSummaries.length > 0) {
       parts.push(`Do not repeat these earlier questions: ${args.earlierSummaries.map((s) => `"${s}"`).join('; ')}.`);

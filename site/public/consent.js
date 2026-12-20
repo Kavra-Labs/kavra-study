@@ -1,21 +1,28 @@
-// Google Analytics runs only after the visitor says yes. Until then nothing is
-// loaded from Google and no cookie is set.
+// Google Tag Manager (or, until its container ID is set, Google Analytics directly)
+// runs only after the visitor says yes. Until then nothing is loaded from Google
+// and no cookie is set. Every tag inside Tag Manager inherits that consent.
 (function () {
-  var id = "{{gaId}}";
+  var gtmId = "{{gtmId}}";
+  var gaId = "{{gaId}}";
   var key = "analytics-consent";
 
   function read() { try { return localStorage.getItem(key); } catch (e) { return null; } }
   function save(v) { try { localStorage.setItem(key, v); } catch (e) {} }
 
   function load() {
-    if (window.gtag || location.hostname !== "kavralabs.app") return;
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function () { window.dataLayer.push(arguments); };
-    window.gtag("js", new Date());
-    window.gtag("config", id);
+    if (window.dataLayer || location.hostname !== "kavralabs.app") return;
+    window.dataLayer = [];
     var s = document.createElement("script");
     s.async = true;
-    s.src = "https://www.googletagmanager.com/gtag/js?id=" + id;
+    if (gtmId) {
+      window.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+      s.src = "https://www.googletagmanager.com/gtm.js?id=" + gtmId;
+    } else {
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag("js", new Date());
+      window.gtag("config", gaId);
+      s.src = "https://www.googletagmanager.com/gtag/js?id=" + gaId;
+    }
     document.head.appendChild(s);
   }
 
@@ -36,8 +43,8 @@
     box.setAttribute("role", "dialog");
     box.setAttribute("aria-label", "Cookies");
     box.innerHTML =
-      '<p>We’d like to use Google Analytics cookies to see how the site is used. <a href="/privacy#cookies">Privacy</a></p>' +
-      '<div><button type="button" data-v="no">Decline</button><button type="button" data-v="yes">Accept</button></div>';
+      '<p>Allow analytics cookies? <a href="/privacy#cookies">Details</a></p>' +
+      '<div><button type="button" data-v="no">No</button><button type="button" data-v="yes">Allow</button></div>';
     box.addEventListener("click", function (e) {
       var v = e.target.getAttribute && e.target.getAttribute("data-v");
       if (!v) return;

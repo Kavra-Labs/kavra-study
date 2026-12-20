@@ -58,7 +58,7 @@
     "@graph": [
       { "@type": "Organization", "@id": "{{siteUrl}}/#org", "name": "{{company}}", "legalName": "{{companyLegalName}}", "url": "{{siteUrl}}/", "logo": "{{siteUrl}}/brand/icon-192.png", "email": "{{contactEmail}}", "sameAs": ["https://www.kavralabs.com/"] },
       { "@type": "WebSite", "@id": "{{siteUrl}}/#site", "name": "{{productName}}", "url": "{{siteUrl}}/", "inLanguage": "en", "publisher": { "@id": "{{siteUrl}}/#org" } },
-      { "@type": "SoftwareApplication", "name": "{{productName}}", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "description": "{{productName}} turns the AI you already use into a tutor that quizzes you, grades you honestly, and remembers what you missed. Free for students.", "url": "{{siteUrl}}/", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }, "publisher": { "@id": "{{siteUrl}}/#org" } }
+      { "@type": "SoftwareApplication", "name": "{{productName}}", "applicationCategory": "EducationalApplication", "operatingSystem": "macOS, Windows", "description": "{{productName}} turns the AI you already use into a tutor that quizzes you, grades you honestly, and remembers what you missed. Free for students.", "url": "{{siteUrl}}/", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }, "publisher": { "@id": "{{siteUrl}}/#org" } }
     ]
   }
   </script>
@@ -97,18 +97,17 @@
         <h1>Make studying with AI <span class="mark">actually&nbsp;stick.</span></h1>
         <p>{{productName}} turns the AI you already use into a tutor that quizzes you, grades you honestly, and remembers what you missed.</p>
         <div class="give">
-          <p class="give-label">Add this to your AI
-            <span class="give-apps" aria-label="Works with Claude, ChatGPT, Gemini, Grok and Le Chat">
-              <svg><title>Claude</title><use href="#i-claude"/></svg><svg><title>ChatGPT</title><use href="#i-chatgpt"/></svg><svg><title>Gemini</title><use href="#i-gemini"/></svg><svg><title>Grok</title><use href="#i-grok"/></svg><svg><title>Le Chat</title><use href="#i-mistral"/></svg>
-            </span>
+          <p class="give-label">Add it to Claude on your computer
+            <span class="give-apps"><svg><title>Claude</title><use href="#i-claude"/></svg></span>
           </p>
+          <a class="give-download" href="{{downloadUrl}}">Download for Claude Desktop</a>
+          <p class="give-how">Double-click the file and choose Install. Free, for Mac and Windows.</p>
           <div class="give-box">
             <span class="give-prompt" aria-hidden="true">$</span>
-            <code>{{mcpUrl}}</code>
-            <span class="give-soon">Coming soon</span>
-            <button type="button" class="give-copy" data-copy="{{mcpUrl}}" aria-label="Copy the address"><svg><use href="#i-copy"/></svg><span>Copied</span></button>
+            <code>{{claudeCodeCommand}}</code>
+            <button type="button" class="give-copy" data-copy="{{claudeCodeCommand}}" aria-label="Copy the Claude Code command"><svg><use href="#i-copy"/></svg><span>Copied</span></button>
           </div>
-          <p class="give-after">and start studying.</p>
+          <p class="give-after">Using Claude Code? Run this instead. <a href="{{repoUrl}}#install">Other apps and help</a></p>
           <div class="give-mark" aria-hidden="true"><i></i></div>
         </div>
       </div>
@@ -130,7 +129,7 @@
 
         <div class="fl-steps">
           <div class="fl-step"><span class="eyebrow">01 / 05</span><h2>Add your syllabus once.</h2><p>Your whole course, mapped out week by week.</p></div>
-          <div class="fl-step"><span class="eyebrow">02 / 05</span><h2>Today's session, ready.</h2><p>Ten questions picked for you: reviews, this week's topics and a few older ones.</p></div>
+          <div class="fl-step"><span class="eyebrow">02 / 05</span><h2>Today's session, ready.</h2><p>A plan first, a study page for new topics, then questions picked for you.</p></div>
           <div class="fl-step"><span class="eyebrow">03 / 05</span><h2>It remembers every mistake.</h2><p>What you get wrong comes back right before you'd forget it.</p></div>
           <div class="fl-step"><span class="eyebrow">04 / 05</span><h2>Homework help that counts.</h2><p>Get the answer or be guided to it. Either way, the topic comes back in your practice.</p></div>
           <div class="fl-step"><span class="eyebrow">05 / 05</span><h2>Your progress, week by week.</h2><p>A topic counts as solid only after you get it right on three different days.</p></div>
@@ -214,27 +213,26 @@
     <div class="wrap">
       <h2>Study the way that works.</h2>
       <ul class="fl-points">
-        <li>Works inside your own AI</li>
+        <li>Works inside Claude</li>
         <li>Your files stay with you</li>
-        <li>Free and open source</li>
+        <li><a href="{{repoUrl}}">Free and open source</a></li>
       </ul>
       <div class="give">
-          <p class="give-label">Add this to your AI
-            <span class="give-apps" aria-label="Works with Claude, ChatGPT, Gemini, Grok and Le Chat">
-              <svg><title>Claude</title><use href="#i-claude"/></svg><svg><title>ChatGPT</title><use href="#i-chatgpt"/></svg><svg><title>Gemini</title><use href="#i-gemini"/></svg><svg><title>Grok</title><use href="#i-grok"/></svg><svg><title>Le Chat</title><use href="#i-mistral"/></svg>
-            </span>
+          <p class="give-label">Add it to Claude on your computer
+            <span class="give-apps"><svg><title>Claude</title><use href="#i-claude"/></svg></span>
           </p>
+          <a class="give-download" href="{{downloadUrl}}">Download for Claude Desktop</a>
+          <p class="give-how">Double-click the file and choose Install. Free, for Mac and Windows.</p>
           <div class="give-box">
             <span class="give-prompt" aria-hidden="true">$</span>
-            <code>{{mcpUrl}}</code>
-            <span class="give-soon">Coming soon</span>
-            <button type="button" class="give-copy" data-copy="{{mcpUrl}}" aria-label="Copy the address"><svg><use href="#i-copy"/></svg><span>Copied</span></button>
+            <code>{{claudeCodeCommand}}</code>
+            <button type="button" class="give-copy" data-copy="{{claudeCodeCommand}}" aria-label="Copy the Claude Code command"><svg><use href="#i-copy"/></svg><span>Copied</span></button>
           </div>
-          <p class="give-after">and start studying.</p>
+          <p class="give-after">Using Claude Code? Run this instead. <a href="{{repoUrl}}#install">Other apps and help</a></p>
         </div>
       <footer class="fl-foot">
         <span>© {{year}} {{company}}</span>
-        <nav aria-label="Footer"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:{{contactEmail}}">Contact</a><a href="#" data-cookie-settings>Cookie settings</a></nav>
+        <nav aria-label="Footer"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="{{repoUrl}}">GitHub</a><a href="mailto:{{contactEmail}}">Contact</a><a href="#" data-cookie-settings>Cookie settings</a></nav>
       </footer>
     </div>
   </section>

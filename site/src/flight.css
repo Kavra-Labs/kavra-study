@@ -707,6 +707,27 @@ i.n { background: var(--paper-2); border: 1px solid var(--line); }
   margin-top: 14px;
 }
 
+.give-download {
+  display: block;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: var(--marker);
+  color: var(--night);
+  font-weight: 600;
+  text-decoration: none;
+}
+.give-download:hover {
+  background: #ffe27a;
+}
+.give-how {
+  margin: 8px 0 14px;
+  font-size: 14px;
+  opacity: 0.8;
+}
+.give-after a,
+.fl-points a {
+  color: inherit;
+}
 .give-soon {
   padding: 3px 8px;
   border-radius: 999px;

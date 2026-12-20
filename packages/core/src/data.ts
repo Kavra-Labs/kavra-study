@@ -1,5 +1,6 @@
 // Schema versions, export and import. Rules: docs/data-schema.md ("Şema sürümleri") and schemas/export.schema.json.
 
+import { cleanText } from './clean.js';
 import type { Store } from './store.js';
 import { SCHEMA_VERSION, type CourseMap, type LogEntry, type Profile } from './types.js';
 
@@ -59,12 +60,21 @@ export async function importData(store: Store, file: unknown): Promise<{ courses
   const profile = migrate(f.profile, 'The profile');
   const log = f.log.map((l, i) => migrate(l, `Log line ${i + 1}`));
 
+  const list = Array.isArray;
+  const whole =
+    list(map.courses) &&
+    map.courses.every(
+      (c) =>
+        typeof c?.id === 'string' && typeof c.name === 'string' && list(c.sources) && list(c.weeks) && c.weeks.every((w) => list(w?.topics)),
+    );
+  if (!whole) throw new Error('The course map in this file is incomplete, so nothing was imported.');
+
   const existing = await store.getMap();
   if (existing.courses.length > 0 || (await store.getLog()).length > 0) {
     throw new Error('There is already data here. Export it and delete it first, then import.');
   }
-  for (const course of map.courses) await store.saveCourse(course);
-  await store.saveProfile(profile);
-  for (const line of log) await store.appendLog(line);
+  for (const course of map.courses) await store.saveCourse(cleanText(course));
+  await store.saveProfile(cleanText(profile));
+  for (const line of log) await store.appendLog(cleanText(line));
   return { courses: map.courses.length, log: log.length };
 }

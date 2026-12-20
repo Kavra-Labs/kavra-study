@@ -236,3 +236,9 @@ Aynı kayıtlar veritabanında tablolar halinde durur. Her tabloda kullanıcı k
 Hesap silindiğinde kullanıcının bütün satırları silinir. Olay kaydı ölçüm için kalır, ama `users` satırı silindiği için takma kimlik artık hiç kimseyle eşleşmez.
 
 Tabloların kesin yapısı altyapı seçildikten sonra yazılacak ([hosting-decision.md](hosting-decision.md)).
+
+## Yerel paketin yazma kuralları
+
+- Aynı anda tek yazma: süreç içinde sıra, iki süreç arasında `.lock` dosyası.
+- JSON dosyaları önce geçici bir dosyaya yazılır, sonra adı değiştirilir. Bir önceki hali `.bak` olarak durur.
+- Klasör ve dosyaları sadece sahibi okuyabilir. `delete` yedekleri de siler.

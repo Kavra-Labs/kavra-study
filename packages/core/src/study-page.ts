@@ -24,7 +24,7 @@ export function studyPageInstruction(p: StudyPageInput): string {
   );
   if (p.parts > 1) out.push(`This is part ${p.part} of ${p.parts}. Write only the topics of this part; the others come after the student has practised these.`);
   out.push(`Topics of this part: ${p.topics.join('; ')}.`);
-  out.push('Read those pages and slides first and teach what is there, in the course\'s own notation.');
+  out.push('Read those pages and slides first and teach what is there, in the course\'s own notation. If you cannot open one of them, say which, ask the student to paste or photograph it, and do not pretend you read it.');
   out.push(
     'The page must teach a student who sees this for the first time. It is not a formula sheet: someone who reads it must be able to solve a question alone afterwards. Use plain, spoken sentences and explain every new term where it first appears. Skip proofs.',
   );

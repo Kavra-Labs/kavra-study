@@ -50,7 +50,7 @@ async function main(): Promise<number> {
     case 'delete': {
       if (arg !== '--yes') {
         console.error(`This deletes all your Kavra Study data in ${dir} and cannot be undone.`);
-        console.error('Export first if you want a copy. To go on, run: kavra-study delete --yes');
+        console.error('Export first if you want a copy. To go on, run the same command again with --yes at the end.');
         return 1;
       }
       await store.deleteAll();

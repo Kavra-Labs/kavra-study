@@ -116,12 +116,16 @@ export async function resolveCourse(ctx: Context, courseId?: string): Promise<Co
     };
   }
   if (courseId) {
-    const c = courses.find((x) => x.id === courseId);
+    const key = courseId.trim().toLowerCase();
+    const c =
+      courses.find((x) => x.id === courseId) ??
+      courses.find((x) => x.name.toLowerCase() === key || x.code?.toLowerCase() === key);
     if (c) return c;
   } else if (courses.length === 1) return courses[0]!;
+  const unknown = courseId ? `There is no course "${courseId}" here. Tell the student, and offer to add it if it is new. ` : '';
   return {
     data: { error: 'which_course', courses: courses.map((c) => ({ id: c.id, name: c.name })) },
-    instruction: `If the student already said which course, call the tool again with its course_id without asking. Otherwise ask which one they mean first. Courses: ${courses.map((c) => `${c.name} (${c.id})`).join(', ')}.`,
+    instruction: `${unknown}If the student already said which course, call the tool again with its course_id without asking. Otherwise ask which one they mean first. Courses: ${courses.map((c) => `${c.name} (${c.id})`).join(', ')}.`,
   };
 }
 
@@ -486,7 +490,7 @@ async function nextStep(ctx: Context, session: Session, course: Course, profile:
         'choose_solve_path',
         session.id,
         (id) =>
-          `The student brought ${ref}. Read it from their files. Ask exactly one thing: "Do you want the answer, or should I guide you?" Then call next_step with session_id "${session.id}", step_id "${id}" and choice ("answer" or "guide").`,
+          `The student brought ${ref}. Read it from their files (if you cannot open it, ask them to paste or photograph it, and never make it up). Ask exactly one thing: "Do you want the answer, or should I guide you?" Then call next_step with session_id "${session.id}", step_id "${id}" and choice ("answer" or "guide").`,
         ['choice'],
         now,
         topicRef,
@@ -647,7 +651,7 @@ function examPlan(course: Course, log: LogEntry[], session: Session): string {
     parts.push(
       weak.length > 0
         ? `From the last days you know what needs work: ${topicNames(course, weak)}. First practice on ${weak.length === 1 ? 'it' : 'them'}, then ${mockText}.`
-        : `The student got every topic right in the last days. Today only ${mockText}.`,
+        : `The student's last answer on every one of these topics was right. Today only ${mockText}.`,
     );
   }
   if (ids.length > MAX_REPAIR) parts.push(`That is a lot for one day: at most ${MAX_REPAIR} topics are practised today, the rest next time.`);
@@ -795,7 +799,7 @@ export async function suggestNext(ctx: Context, course: Course, profile: Profile
     const weak = weakTopics(course, log, ids);
     return weak.length > 0
       ? { why: `${soon.name} is ${inDays(soon.days)}. Not solid yet for it: ${topicNames(course, weak)}.`, say: 'study' }
-      : { why: `${soon.name} is ${inDays(soon.days)} and you got every topic right. Practise once more under exam conditions.`, say: `challenge weeks ${soon.weeks.join(', ')}` };
+      : { why: `${soon.name} is ${inDays(soon.days)} and your last answer on every topic it covers was right. Practise once more under exam conditions.`, say: `challenge weeks ${soon.weeks.join(', ')}` };
   }
   // 1. An earlier week that was never practised: catch up there first.
   const behind = course.weeks.find(
